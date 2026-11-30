@@ -14,8 +14,7 @@ const PARTS = {
   midi: { level: 0.14, partials: 10 },
 };
 const SQUISH_PRESETS = [
-  [0, 'Flat'], [300, 'Quarter'], [600, 'Half'], [Math.round(1200 * Math.log2(700 / 440)), '440 → 700'],
-  [NORMAL, 'Normal'], [1902, 'Tritave 3:1'], [MAX, 'Double'],
+  [0, 'Flat'], [300, 'Quarter'], [600, 'Half'], [NORMAL, 'Normal'], [1902, 'Tritave 3:1'], [MAX, 'Double'],
 ];
 
 const $ = (id) => document.getElementById(id);
