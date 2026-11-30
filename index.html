@@ -3,10 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>melody-squisher</title>
+  <title>Melody Squisher</title>
+  <meta name="description" content="Play a tune you know, then shrink or stretch the octave it lives in and hear what happens.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>melody-squisher</h1>
-  <p>Coming soon.</p>
+  <main>
+    <header class="masthead">
+      <h1 id="title">Melody Squisher</h1>
+      <p>Pick a tune you know. Then shrink or stretch the octave it lives in and hear what happens.</p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="step">1</span> Pick a melody</h2>
+        <button id="midi-btn" class="ghost" type="button">Load a MIDI file</button>
+        <input id="midi-file" type="file" accept=".mid,.midi,audio/midi" hidden>
+      </div>
+      <div id="songs" class="chips"></div>
+      <p id="midi-msg" class="note" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="step">2</span> Squish it</h2>
+        <strong id="mode" class="mode">Normal</strong>
+      </div>
+
+      <div class="squish-row">
+        <button id="play" class="play" type="button" aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="slider-wrap">
+          <input id="squish" type="range" min="0" max="2400" step="1" value="1200" aria-label="Octave size in cents">
+          <div class="ends"><span>squished flat</span><span>normal</span><span>stretched double</span></div>
+        </div>
+      </div>
+
+      <p class="sentence">
+        An octave now runs from A&nbsp;440 to A&nbsp;<input id="top-hz" type="number" min="440" max="1760" step="1" value="880" aria-label="Top of the octave in hertz">&nbsp;Hz,
+        split into the usual 12 steps.
+      </p>
+
+      <div id="presets" class="chips small"></div>
+
+      <dl class="stats">
+        <div><dt>Octave</dt><dd id="s-cents">1200 cents</dd></div>
+        <div><dt>Ratio</dt><dd id="s-ratio">2.000 : 1</dd></div>
+        <div><dt>One step</dt><dd id="s-step">100 cents</dd></div>
+        <div><dt>Home note</dt><dd id="s-tonic">C4</dd></div>
+      </dl>
+
+      <canvas id="roll" aria-label="Piano roll of the melody at its squished pitches"></canvas>
+
+      <div class="keys-head">
+        <span>Two octaves of keys around the home note, spaced by pitch. Tap to play.</span>
+      </div>
+      <div id="keys" class="keys"></div>
+
+      <div class="options">
+        <label class="switch"><input id="loop" type="checkbox" checked><span>Loop</span></label>
+        <label class="switch"><input id="chords" type="checkbox" checked><span>Chords</span></label>
+        <label class="switch" title="Stretch the synth's overtones by the same amount as the scale">
+          <input id="match" type="checkbox"><span>Squish the overtones too</span>
+        </label>
+        <label class="field">Tempo <input id="tempo" type="range" min="40" max="260" step="1" value="110"><output id="tempo-out">110</output></label>
+        <label class="field">Sound <select id="sound"></select></label>
+        <label class="field">Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+      </div>
+    </section>
+
+    <section class="card prose">
+      <h2>What is going on?</h2>
+      <p>
+        On a piano, an octave is a doubling of frequency: A at 440&nbsp;Hz up to A at 880&nbsp;Hz. That span is cut
+        into 12 equal steps, and every tune is a list of how many steps to move from its home note.
+      </p>
+      <p>
+        Here the octave can be any size you like. Say it runs from 440 to 700&nbsp;Hz instead. The 12 steps are
+        still spread out in the same proportions, they just have less room. Each melody keeps its exact step
+        counts, so the shape of the tune survives, but every interval gets narrower. Squish far enough and
+        neighbouring notes blur into one. Stretch the other way and the tune leaps about over a huge range.
+      </p>
+      <p>
+        The home note of each tune stays where it is and everything else moves toward it or away from it.
+      </p>
+      <p>
+        <strong>Squish the overtones too</strong> does the same thing to the sound itself. A normal note carries
+        overtones at 2, 3, 4… times its pitch, and those are what make a real octave sound smooth. With the
+        switch on, the overtones are moved to fit the new octave, and squished chords stop sounding so sour.
+      </p>
+    </section>
+
+    <footer>All 20 tunes are in the public domain. Synth adapted from SynthLand's VA Poly.</footer>
+  </main>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
